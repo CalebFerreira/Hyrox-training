@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IRONBASE — 20-Week Hyrox Prep Program</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --black:#0a0a0a;--dark:#111;--card:#1a1a1a;--border:#2a2a2a;
+  --orange:#f46b1b;--orange-dim:#c85a15;--orange-faint:rgba(244,107,27,0.1);
+  --white:#f5f5f0;--muted:#888;--mid:#555;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;line-height:1.6}
+
+/* HERO */
+.hero{
+  background:var(--black);
+  border-bottom:1px solid var(--border);
+  padding:3rem 2rem 2.5rem;
+  text-align:center;
+  position:relative;
+}
+.hero-badge{
+  display:inline-block;
+  background:var(--orange-faint);
+  border:1px solid rgba(244,107,27,0.3);
+  color:var(--orange);
+  font-size:0.7rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;
+  padding:0.3rem 1rem;border-radius:2px;margin-bottom:1.5rem;
+}
+.hero h1{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(3rem,8vw,5.5rem);font-weight:800;
+  text-transform:uppercase;letter-spacing:0.02em;
+  color:var(--white);line-height:0.95;margin-bottom:0.5rem;
+}
+.hero h1 span{color:var(--orange)}
+.hero-sub{font-size:1rem;font-weight:300;color:var(--muted);margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto}
+.stats-row{
+  display:flex;justify-content:center;gap:0;
+  border:1px solid var(--border);max-width:600px;margin:0 auto;
+}
+.stat-box{
+  flex:1;padding:1rem;border-right:1px solid var(--border);text-align:center;
+}
+.stat-box:last-child{border-right:none}
+.stat-n{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:700;color:var(--orange);line-height:1}
+.stat-l{font-size:0.7rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-top:0.2rem}
+
+/* PROGRESS BAR */
+.progress-section{
+  padding:1.5rem 2rem;
+  border-bottom:1px solid var(--border);
+  background:var(--dark);
+}
+.progress-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.8rem}
+.progress-label{font-size:0.75rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted)}
+.progress-pct{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:700;color:var(--orange)}
+.progress-bar-bg{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-bar-fill{height:100%;background:var(--orange);border-radius:3px;transition:width 0.5s ease}
+.progress-counts{display:flex;gap:1.5rem;margin-top:0.6rem}
+.progress-count{font-size:0.78rem;color:var(--muted)}
+.progress-count span{color:var(--white);font-weight:500}
+
+/* NAV TABS */
+.nav-tabs{
+  display:flex;border-bottom:1px solid var(--border);
+  background:var(--dark);overflow-x:auto;
+}
+.nav-tab{
+  padding:1rem 1.5rem;font-size:0.78rem;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--muted);cursor:pointer;
+  border-bottom:2px solid transparent;white-space:nowrap;
+  background:none;border-top:none;border-left:none;border-right:none;
+  transition:color 0.2s;
+}
+.nav-tab:hover{color:var(--white)}
+.nav-tab.active{color:var(--orange);border-bottom-color:var(--orange)}
+
+/* PANEL */
+.panel{display:none;padding:2rem}
+.panel.active{display:block}
+
+/* PHASE HEADER */
+.phase-header{
+  display:flex;align-items:center;gap:1rem;
+  margin-bottom:1.5rem;padding-bottom:1rem;
+  border-bottom:1px solid var(--border);
+}
+.phase-badge{
+  background:var(--orange);color:var(--black);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;
+  padding:0.3rem 0.8rem;border-radius:2px;white-space:nowrap;
+}
+.phase-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.4rem;font-weight:700;text-transform:uppercase;color:var(--white);
+}
+.phase-desc{font-size:0.85rem;font-weight:300;color:var(--muted);margin-top:0.2rem}
+
+/* WEEK SELECTOR */
+.week-selector{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;
+  margin-bottom:1.5rem;
+}
+.week-btn{
+  padding:0.5rem 0.3rem;text-align:center;
+  font-size:0.72rem;font-weight:600;letter-spacing:0.05em;
+  background:var(--card);border:1px solid var(--border);
+  color:var(--muted);cursor:pointer;border-radius:4px;
+  transition:all 0.2s;
+}
+.week-btn:hover{border-color:var(--orange);color:var(--white)}
+.week-btn.active{background:var(--orange);border-color:var(--orange);color:var(--black)}
+.week-btn.completed{border-color:#2a3a2a;background:#1a2a1a;color:#4a7a4a}
+.week-btn.partial{border-color:#3a3a1a;background:#2a2a1a;color:#8a8a4a}
+
+/* WORKOUT CARD */
+.workout-day{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:6px;margin-bottom:1rem;overflow:hidden;
+}
+.workout-day-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 1.25rem;cursor:pointer;
+  border-bottom:1px solid var(--border);
+}
+.day-label{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:0.1em;color:var(--white);
+}
+.day-type{
+  font-size:0.72rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+  padding:0.2rem 0.6rem;border-radius:2px;margin-left:0.8rem;
+}
+.type-strength{background:rgba(244,107,27,0.15);color:#f46b1b}
+.type-cardio{background:rgba(29,158,117,0.15);color:#3fcfa0}
+.type-functional{background:rgba(55,138,221,0.15);color:#7ab8f0}
+.type-rest{background:rgba(100,100,100,0.15);color:#888}
+.day-check{
+  width:24px;height:24px;border-radius:50%;
+  border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;cursor:pointer;transition:all 0.2s;
+  background:none;
+}
+.day-check.done{background:var(--orange);border-color:var(--orange)}
+.day-check svg{display:none;width:12px;height:12px}
+.day-check.done svg{display:block}
+.workout-body{padding:1.25rem}
+.exercise-list{list-style:none}
+.exercise-item{
+  display:flex;align-items:flex-start;gap:0.75rem;
+  padding:0.6rem 0;border-bottom:1px solid rgba(255,255,255,0.04);
+  font-size:0.88rem;
+}
+.exercise-item:last-child{border-bottom:none}
+.ex-name{font-weight:500;color:var(--white);flex:1}
+.ex-detail{font-size:0.8rem;color:var(--muted);white-space:nowrap}
+.ex-tip{font-size:0.78rem;color:rgba(244,107,27,0.7);margin-top:0.2rem;font-style:italic}
+.rest-day{
+  padding:1.5rem;text-align:center;
+  color:var(--muted);font-size:0.9rem;font-weight:300;
+}
+.coach-note{
+  background:var(--orange-faint);border-left:3px solid var(--orange);
+  padding:1rem 1.25rem;margin-top:1rem;border-radius:0 4px 4px 0;
+}
+.coach-note-label{
+  font-size:0.65rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:0.4rem;
+}
+.coach-note p{font-size:0.85rem;font-weight:300;color:rgba(245,245,240,0.8);line-height:1.6}
+
+/* GEAR PAGE */
+.gear-section{margin-bottom:2.5rem}
+.gear-section h2{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.6rem;font-weight:700;text-transform:uppercase;
+  color:var(--white);margin-bottom:0.3rem;
+}
+.gear-intro{font-size:0.9rem;font-weight:300;color:var(--muted);margin-bottom:1.5rem;line-height:1.7}
+.gear-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.gear-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:6px;padding:1.25rem;
+}
+.gear-card-icon{font-size:1.5rem;margin-bottom:0.8rem}
+.gear-card h3{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1.1rem;font-weight:700;text-transform:uppercase;
+  color:var(--white);margin-bottom:0.5rem;
+}
+.gear-card p{font-size:0.83rem;font-weight:300;color:var(--muted);line-height:1.6;margin-bottom:0.8rem}
+.gear-checklist{list-style:none}
+.gear-checklist li{
+  display:flex;align-items:flex-start;gap:0.5rem;
+  font-size:0.82rem;color:rgba(245,245,240,0.7);
+  padding:0.3rem 0;
+}
+.gear-checklist li::before{content:'→';color:var(--orange);flex-shrink:0;font-weight:600}
+.gear-warning{
+  background:rgba(228,75,74,0.08);border:1px solid rgba(228,75,74,0.2);
+  border-radius:4px;padding:1rem 1.25rem;margin-top:1rem;
+}
+.gear-warning-label{
+  font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;
+  color:#e44b4a;margin-bottom:0.4rem;
+}
+.gear-warning p{font-size:0.83rem;font-weight:300;color:rgba(245,245,240,0.7);line-height:1.6}
+
+/* RACE DAY */
+.raceday-timeline{position:relative;padding-left:2rem}
+.raceday-timeline::before{
+  content:'';position:absolute;left:0.4rem;top:0;bottom:0;
+  width:1px;background:var(--border);
+}
+.timeline-item{position:relative;margin-bottom:1.5rem}
+.timeline-dot{
+  position:absolute;left:-1.65rem;top:0.35rem;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--orange);border:2px solid var(--black);
+}
+.timeline-time{
+  font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--orange);margin-bottom:0.2rem;
+}
+.timeline-title{font-size:0.95rem;font-weight:500;color:var(--white);margin-bottom:0.3rem}
+.timeline-desc{font-size:0.83rem;font-weight:300;color:var(--muted);line-height:1.6}
+
+/* HYROX STATIONS */
+.stations-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1rem}
+.station-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:6px;padding:1.25rem;
+}
+.station-num{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:2.5rem;font-weight:800;color:rgba(244,107,27,0.2);
+  line-height:1;margin-bottom:0.5rem;
+}
+.station-card h3{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1rem;font-weight:700;text-transform:uppercase;
+  color:var(--white);margin-bottom:0.5rem;
+}
+.station-card p{font-size:0.82rem;font-weight:300;color:var(--muted);line-height:1.5;margin-bottom:0.6rem}
+.station-tip{
+  font-size:0.78rem;color:rgba(244,107,27,0.8);
+  font-style:italic;border-top:1px solid var(--border);padding-top:0.6rem;margin-top:0.4rem;
+}
+
+footer{
+  text-align:center;padding:2rem;border-top:1px solid var(--border);
+  font-size:0.75rem;color:var(--mid);letter-spacing:0.08em;
+}
+footer span{color:var(--orange)}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">20-Week Hyrox Prep Program</div>
+  <h1>Iron<span>Base</span></h1>
+  <p class="hero-sub">Built for beginners. Designed to get you across the Hyrox finish line — strong, prepared, and injury-free.</p>
+  <div class="stats-row">
+    <div class="stat-box"><div class="stat-n">20</div><div class="stat-l">Weeks</div></div>
+    <div class="stat-box"><div class="stat-n">3–4</div><div class="stat-l">Days/week</div></div>
+    <div class="stat-box"><div class="stat-n">8</div><div class="stat-l">Stations</div></div>
+    <div class="stat-box"><div class="stat-n">0</div><div class="stat-l">Experience needed</div></div>
+  </div>
+</div>
+
+<div class="progress-section">
+  <div class="progress-header">
+    <span class="progress-label">Overall progress</span>
+    <span class="progress-pct" id="pct-display">0%</span>
+  </div>
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+  <div class="progress-counts">
+    <span class="progress-count"><span id="done-count">0</span> workouts completed</span>
+    <span class="progress-count"><span id="total-count">0</span> total workouts</span>
+  </div>
+</div>
+
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="showPanel('training',this)">Training</button>
+  <button class="nav-tab" onclick="showPanel('gear',this)">Gear guide</button>
+  <button class="nav-tab" onclick="showPanel('stations',this)">Hyrox stations</button>
+  <button class="nav-tab" onclick="showPanel('raceday',this)">Race day</button>
+</div>
+
+<div id="panel-training" class="panel active">
+  <div class="phase-header" id="phase-header">
+    <span class="phase-badge" id="phase-badge">Phase 1</span>
+    <div>
+      <div class="phase-title" id="phase-title">Foundation</div>
+      <div class="phase-desc" id="phase-desc">Weeks 1–5 · Building base fitness and movement patterns</div>
+    </div>
+  </div>
+  <div class="week-selector" id="week-selector"></div>
+  <div id="week-content"></div>
+</div>
+
+<div id="panel-gear" class="panel">
+  <div class="gear-section">
+    <h2>The right gear for Hyrox</h2>
+    <p class="gear-intro">Most beginners overthink gear. The truth: you don't need much — but what you do wear matters enormously. One wrong shoe choice can cost you 10 minutes and leave you with blisters. Here's exactly what to look for.</p>
+
+    <div class="gear-grid">
+      <div class="gear-card">
+        <div class="gear-card-icon">👟</div>
+        <h3>Shoes — the most important choice</h3>
+        <p>Hyrox combines running (1km between each station) with functional exercises like sled pushes and burpees. You need a shoe that handles both.</p>
+        <ul class="gear-checklist">
+          <li>Look for a low heel-to-toe drop (4–8mm) for better ground feel during exercises</li>
+          <li>Needs enough cushioning for 8km of running total</li>
+          <li>Firm, flat outsole — helps with sled pushes and wall balls</li>
+          <li>Avoid pure running shoes (too much heel cushion, unstable laterally)</li>
+          <li>Avoid pure CrossFit shoes (great for lifting, poor for running)</li>
+          <li>The sweet spot: a hybrid trainer or speed trainer</li>
+        </ul>
+        <div class="gear-warning">
+          <div class="gear-warning-label">Common mistake</div>
+          <p>Wearing brand-new shoes on race day. Break them in for at least 4–6 weeks of training. Test them on run-to-exercise transitions specifically.</p>
+        </div>
+      </div>
+
+      <div class="gear-card">
+        <div class="gear-card-icon">🧦</div>
+        <h3>Socks</h3>
+        <p>Underrated but critical. You'll be sweating hard for 60–90+ minutes.</p>
+        <ul class="gear-checklist">
+          <li>Choose moisture-wicking synthetic or merino wool — never cotton</li>
+          <li>Mid-crew height to prevent rubbing from shoe collar</li>
+          <li>Look for cushioning at heel and ball of foot</li>
+          <li>Anti-blister construction (reinforced toe, no flat seams)</li>
+        </ul>
+      </div>
+
+      <div class="gear-card">
+        <div class="gear-card-icon">🩳</div>
+        <h3>Clothing</h3>
+        <p>Function over fashion. Hyrox is hot, sweaty, and physically demanding.</p>
+        <ul class="gear-checklist">
+          <li>Shorts: 5–7" inseam, built-in liner optional, non-restrictive</li>
+          <li>Top: form-fitting or at least not loose — nothing to snag on bars</li>
+          <li>All fabric should be moisture-wicking and quick-dry</li>
+          <li>Avoid zips or hard hardware that digs in during burpees</li>
+          <li>Compression shorts underneath are popular — reduce chafing on long sleds</li>
+        </ul>
+      </div>
+
+      <div class="gear-card">
+        <div class="gear-card-icon">🧤</div>
+        <h3>Gloves & grip</h3>
+        <p>Optional but useful for the rowing and ski erg stations.</p>
+        <ul class="gear-checklist">
+          <li>Thin grip gloves prevent palm tears without losing feel</li>
+          <li>Some athletes prefer liquid chalk instead — test both in training</li>
+          <li>If using gloves, practice with them — don't debut on race day</li>
+        </ul>
+      </div>
+
+      <div class="gear-card">
+        <div class="gear-card-icon">💧</div>
+        <h3>Hydration & nutrition</h3>
+        <p>Most Hyrox events have water stations. But you need a plan.</p>
+        <ul class="gear-checklist">
+          <li>Don't rely solely on event water — bring a small flask or vest if needed</li>
+          <li>Eat a light meal 2–3 hours before: carbs, low fat, low fibre</li>
+          <li>Bring 1–2 energy gels to take during the race if needed</li>
+          <li>Avoid experimenting with new nutrition on race day</li>
+        </ul>
+      </div>
+
+      <div class="gear-card">
+        <div class="gear-card-icon">⌚</div>
+        <h3>Watch & tracking</h3>
+        <p>You'll want to track pace and effort, especially on the running segments.</p>
+        <ul class="gear-checklist">
+          <li>Any GPS or heart rate watch is useful — not essential</li>
+          <li>Aim to run your 1km segments at a controlled pace, not flat out</li>
+          <li>Heart rate zones help — target zone 3–4 on runs, not zone 5</li>
+          <li>Stopwatch on your phone works fine for training</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="panel-stations" class="panel">
+  <div style="margin-bottom:1.5rem">
+    <div class="phase-title" style="font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:700;text-transform:uppercase;margin-bottom:0.4rem">The 8 Hyrox stations</div>
+    <p style="font-size:0.88rem;font-weight:300;color:var(--muted);line-height:1.7">Between each station you run 1km. That's 8km of running total, plus 8 functional exercises. Know every station before you race it.</p>
+  </div>
+  <div class="stations-grid">
+    <div class="station-card"><div class="station-num">01</div><h3>SkiErg — 1,000m</h3><p>Upper body pulling movement. Like a downhill ski motion. Destroys your lats and core if you go too hard too early.</p><div class="station-tip">Pace yourself — it's station 1. Go 80% effort max.</div></div>
+    <div class="station-card"><div class="station-num">02</div><h3>Sled Push — 50m</h3><p>Load-weighted sled pushed down a turf track. Brutal on quads and lungs. Low body position is key.</p><div class="station-tip">Drive with your legs, not your back. Short, powerful steps.</div></div>
+    <div class="station-card"><div class="station-num">03</div><h3>Sled Pull — 50m</h3><p>Same sled, now you're pulling it toward you with a rope. Core and posterior chain heavy.</p><div class="station-tip">Sit back into your hips. Pull hand over hand, not with your arms alone.</div></div>
+    <div class="station-card"><div class="station-num">04</div><h3>Burpee Broad Jumps — 80m</h3><p>The one that breaks most beginners mentally. Burpee + forward jump, repeated for 80 metres.</p><div class="station-tip">Find a rhythm. Don't sprint the burpees — you'll blow up. Consistent pace wins.</div></div>
+    <div class="station-card"><div class="station-num">05</div><h3>Rowing — 1,000m</h3><p>Concept2 rowing machine. Full body pull. Legs drive first, then lean back, then arms.</p><div class="station-tip">Drive legs = 60% of power. Don't arm-row — your legs are fresher.</div></div>
+    <div class="station-card"><div class="station-num">06</div><h3>Farmers Carry — 200m</h3><p>Heavy kettlebells carried for 200 metres. Grip, traps, and posture are tested hard.</p><div class="station-tip">Walk tall. Shoulders back. Don't let the bells pull you forward.</div></div>
+    <div class="station-card"><div class="station-num">07</div><h3>Sandbag Lunges — 100m</h3><p>Sandbag on your shoulders, lunging for 100 metres. Late-race leg killer.</p><div class="station-tip">Control the descent. Knee hovers just above floor — don't crash it.</div></div>
+    <div class="station-card"><div class="station-num">08</div><h3>Wall Balls — 100 reps</h3><p>Squat down, explode up, throw a weighted ball at a target. Repeat 100 times. The final test.</p><div class="station-tip">Find a rhythm: catch, squat, throw. Break into sets of 10 if needed. Just keep moving.</div></div>
+  </div>
+</div>
+
+<div id="panel-raceday" class="panel">
+  <div style="margin-bottom:2rem">
+    <div class="phase-title" style="font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:700;text-transform:uppercase;margin-bottom:0.4rem">Race day playbook</div>
+    <p style="font-size:0.88rem;font-weight:300;color:var(--muted);line-height:1.7">Everything you need to know from the night before to crossing the finish line.</p>
+  </div>
+
+  <div style="margin-bottom:2.5rem">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;text-transform:uppercase;color:var(--orange);margin-bottom:1.2rem;letter-spacing:0.1em">Night before</div>
+    <div class="raceday-timeline">
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">Evening</div><div class="timeline-title">Lay out all your gear</div><div class="timeline-desc">Shoes, socks, outfit, watch, gels, water bottle — everything. Don't leave anything to morning brain.</div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">Dinner</div><div class="timeline-title">Carb-focused meal</div><div class="timeline-desc">Pasta, rice, potatoes. Avoid anything new, heavy, or high in fat or fibre. You know what works for your stomach — stick to that.</div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">Bed</div><div class="timeline-title">Get 8 hours</div><div class="timeline-desc">Easier said than done when you're nervous. Even lying still and resting is valuable. Avoid screens after 9pm.</div></div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:2.5rem">
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;text-transform:uppercase;color:var(--orange);margin-bottom:1.2rem;letter-spacing:0.1em">Race morning</div>
+    <div class="raceday-timeline">
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">3 hrs before</div><div class="timeline-title">Eat your race breakfast</div><div class="timeline-desc">Oats, toast with banana, eggs — whatever your training taught you works. 500–700 calories. High carb, low fat, low fibre.</div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">90 mins before</div><div class="timeline-title">Arrive at venue</div><div class="timeline-desc">Give yourself time to check in, find your wave, use the bathroom (multiple times — it's normal), and mentally settle in.</div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">30 mins before</div><div class="timeline-title">Warm up</div><div class="timeline-desc">Light jog, dynamic stretches, a few air squats and burpees. Get the heart rate up — don't start cold.</div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">10 mins before</div><div class="timeline-title">Mental reset</div><div class="timeline-desc">You've done the training. This is just the execution. Focus on pacing, not time. Your goal today: finish strong.</div></div>
+    </div>
+  </div>
+
+  <div>
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;text-transform:uppercase;color:var(--orange);margin-bottom:1.2rem;letter-spacing:0.1em">During the race</div>
+    <div class="raceday-timeline">
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">Running segments</div><div class="timeline-title">Run at a comfortable pace</div><div class="timeline-desc">Zone 3 effort. You should be able to speak in short sentences. If you can't, slow down. There are 8 of these — don't blow up on km 1.</div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">Stations 1–3</div><div class="timeline-title">Hold back — 80% max effort</div><div class="timeline-desc">It feels easy early. That's a trap. Banking energy for the back half is how beginners surprise themselves.</div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">Stations 4–6</div><div class="timeline-title">Stay mentally tough</div><div class="timeline-desc">This is where it gets hard. Break exercises into chunks. Count reps in sets of 10. Focus on the next 10, not the total.</div></div>
+      <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-time">Stations 7–8</div><div class="timeline-title">Everything you have left</div><div class="timeline-desc">Sandbag lunges and wall balls are last for a reason. Empty the tank here. You'll finish — you've trained 20 weeks for this moment.</div></div>
+    </div>
+  </div>
+</div>
+
+<footer>Built with <span>IronBase</span> · 20-Week Hyrox Prep · Free Forever</footer>
+
+<script>
+const PHASES = [
+  {label:'Phase 1',title:'Foundation',desc:'Weeks 1–5 · Building base fitness and movement patterns',weeks:[1,2,3,4,5]},
+  {label:'Phase 2',title:'Build',desc:'Weeks 6–10 · Introducing Hyrox-specific movements',weeks:[6,7,8,9,10]},
+  {label:'Phase 3',title:'Develop',desc:'Weeks 11–15 · Increasing intensity and station practice',weeks:[11,12,13,14,15]},
+  {label:'Phase 4',title:'Peak',desc:'Weeks 16–19 · Race-simulation and performance sharpening',weeks:[16,17,18,19]},
+  {label:'Phase 5',title:'Taper',desc:'Week 20 · Rest, recover, and race ready',weeks:[20]}
+];
+
+const WORKOUTS = {};
+
+function makeWorkout(week){
+  const phase = week<=5?1:week<=10?2:week<=15?3:week<=19?4:5;
+  const intensity = ['light','moderate','moderate','hard','light'];
+  const p = phase-1;
+
+  const days = {
+    1:{
+      A:{name:'Day 1 — Strength base',type:'strength',exercises:[
+        {n:'Goblet squat',d:'3×12 reps',t:'Keep chest tall, heels down'},
+        {n:'Push-up',d:'3×'+(8+week)+' reps',t:week<6?'Kneeling ok — build form first':null},
+        {n:'Dumbbell row',d:'3×12 each side',t:'Elbow drives back, not out'},
+        {n:'Plank hold',d:'3×'+(20+week*5)+'s',t:null},
+      ],note:'Focus on form over speed. Rest 90s between sets.'},
+      B:{name:'Day 2 — Cardio base',type:'cardio',exercises:[
+        {n:'Easy run or walk-run',d:(10+week*2)+'min',t:'Zone 2 effort — conversational pace'},
+        {n:'Rowing machine',d:'500m easy',t:'Legs drive first. Learn the stroke pattern.'},
+        {n:'Jumping jacks',d:'3×30',t:null},
+      ],note:'This is low intensity work. If you can\'t hold a conversation, slow down.'},
+      C:{name:'Day 3 — Functional movement',type:'functional',exercises:[
+        {n:'Air squat',d:'4×15',t:'Full depth. Knees track over toes.'},
+        {n:'Kettlebell swing',d:'3×15',t:'Hip hinge power, not a squat'},
+        {n:'Burpee',d:'3×'+(5+Math.floor(week/2)),t:'Build the habit — Hyrox has 80m of burpee broad jumps'},
+        {n:'Farmers carry',d:'3×30m',t:'Shoulder back, walk tall'},
+      ],note:'These movements mirror the Hyrox stations. Nail the patterns now.'},
+      D:week%2===0?{name:'Day 4 — Active recovery',type:'rest',rest:true}:null
+    },
+    2:{
+      A:{name:'Day 1 — Strength + power',type:'strength',exercises:[
+        {n:'Front squat or goblet squat',d:'4×10 reps',t:'Heavier than phase 1'},
+        {n:'Push-up / dumbbell press',d:'4×12 reps',t:null},
+        {n:'Bent-over row',d:'4×10 each',t:null},
+        {n:'Hollow hold',d:'3×30s',t:'Core stability for ski erg and rowing'},
+      ],note:'Increase weight slightly each session. Track what you lift.'},
+      B:{name:'Day 2 — Hyrox cardio',type:'cardio',exercises:[
+        {n:'Run 1km',d:'then 500m ski erg',t:'Practice the transition — this is Hyrox'},
+        {n:'Repeat',d:(2+Math.floor(week/3))+' rounds total',t:null},
+        {n:'Cool down walk',d:'5min',t:null},
+      ],note:'Focus on keeping your run pace AFTER the ski erg. That\'s the skill.'},
+      C:{name:'Day 3 — Station work',type:'functional',exercises:[
+        {n:'Sled push (or heavy push variation)',d:'5×20m',t:'Drive low, short powerful steps'},
+        {n:'Burpee broad jump',d:'3×10m',t:'Find a rhythm — don\'t rush'},
+        {n:'Wall ball',d:'4×15 reps',t:'Squat deep, explode up, aim high'},
+        {n:'Sandbag lunge',d:'3×20m',t:'Control each rep'},
+      ],note:'Every station you practice here is one less station that surprises you on race day.'},
+      D:{name:'Day 4 — Longer run',type:'cardio',exercises:[
+        {n:'Easy continuous run',d:(15+week*2)+'min',t:'Zone 2 the whole way. No racing yourself.'},
+      ],note:'Building your aerobic base. This is the most important session of the week.'}
+    },
+    3:{
+      A:{name:'Day 1 — Heavy strength',type:'strength',exercises:[
+        {n:'Barbell / dumbbell squat',d:'5×5 heavy',t:'Work up to a challenging weight'},
+        {n:'Weighted push-up / bench press',d:'4×8',t:null},
+        {n:'Pull-up or assisted pull-up',d:'4×max',t:'Ski erg uses this exact pattern'},
+        {n:'Weighted carry',d:'3×50m heavy',t:'Farmers carry — go heavier each week'},
+      ],note:'You\'re getting strong. Don\'t neglect sleep and food — that\'s when you adapt.'},
+      B:{name:'Day 2 — Race simulation',type:'functional',exercises:[
+        {n:'Run 1km',d:'then pick 2 stations',t:'Rotate which 2 stations each session'},
+        {n:'Repeat',d:(3+Math.floor(week/4))+' full rounds',t:null},
+        {n:'Track your total time',d:'every session',t:'You should get faster'},
+      ],note:'This is your most important session. Everything else supports this.'},
+      C:{name:'Day 3 — Volume cardio',type:'cardio',exercises:[
+        {n:'Continuous run',d:(25+week)+'min at zone 2',t:null},
+        {n:'Rowing',d:'10min easy',t:null},
+        {n:'SkiErg',d:'10min easy',t:null},
+      ],note:'Build your aerobic engine. This is what keeps you moving at station 7.'},
+      D:{name:'Day 4 — Accessory + recovery',type:'functional',exercises:[
+        {n:'Hip flexor stretch',d:'2min each side',t:null},
+        {n:'Thoracic mobility',d:'10 rotations each',t:null},
+        {n:'Glute bridge',d:'3×20',t:'Protect your lower back'},
+        {n:'Light walk or swim',d:'20min',t:null},
+      ],note:'Recovery is training. Don\'t skip this.'}
+    },
+    4:{
+      A:{name:'Day 1 — Race-pace strength',type:'strength',exercises:[
+        {n:'Squat to press',d:'4×10 unbroken',t:'Practice transitioning exercises fast'},
+        {n:'Push-up + row combo',d:'4×10 each',t:null},
+        {n:'Farmer carry heavy',d:'4×50m',t:'Race weight'},
+      ],note:'Everything now is race specific. Train like you\'ll race.'},
+      B:{name:'Day 2 — Full race simulation',type:'functional',exercises:[
+        {n:'Full 8-station run-through',d:'All 8 stations in order',t:'Scale reps to 50% if needed'},
+        {n:'Rest',d:'3min between stations',t:'Then cut rest to 1min next week'},
+      ],note:'Your first full run-through. It will feel hard. That\'s the point.'},
+      C:{name:'Day 3 — Threshold run',type:'cardio',exercises:[
+        {n:'Warm up jog',d:'10min',t:null},
+        {n:'5×1km at target race pace',d:'90s rest between',t:'Find your race pace now'},
+        {n:'Cool down',d:'5min walk',t:null},
+      ],note:'Lock in your 1km run pace. You\'ll run 8 of these on race day.'}
+    },
+    5:{
+      A:{name:'Day 1 — Shake out run',type:'cardio',exercises:[
+        {n:'Easy 20min jog',d:'Zone 1–2 only',t:'Legs should feel fresh, not worked'},
+      ],note:'Keep it easy. You\'re not getting fitter this week — you\'re recovering.'},
+      B:{name:'Day 2 — Light stations',type:'functional',exercises:[
+        {n:'Run 1km easy',d:null,t:null},
+        {n:'SkiErg',d:'200m easy',t:null},
+        {n:'Burpees',d:'10 reps — just to move',t:null},
+        {n:'Wall ball',d:'20 easy reps',t:null},
+      ],note:'This is about feel and confidence. Nothing should be hard this week.'},
+    }
+  };
+
+  const phaseWorkouts = days[phase] || days[1];
+  return Object.values(phaseWorkouts).filter(Boolean);
+}
+
+let checked = JSON.parse(localStorage.getItem('ironbase-checked')||'{}');
+let currentWeek = 1;
+
+function saveChecked(){try{localStorage.setItem('ironbase-checked',JSON.stringify(checked))}catch(e){}}
+
+function updateProgress(){
+  let total=0,done=0;
+  for(let w=1;w<=20;w++){
+    const wk = makeWorkout(w);
+    wk.forEach((_,i)=>{
+      total++;
+      if(checked[w+'-'+i]) done++;
+    });
+  }
+  const pct = total?Math.round(done/total*100):0;
+  document.getElementById('pct-display').textContent=pct+'%';
+  document.getElementById('progress-fill').style.width=pct+'%';
+  document.getElementById('done-count').textContent=done;
+  document.getElementById('total-count').textContent=total;
+}
+
+function getWeekCompletion(w){
+  const wk=makeWorkout(w);
+  let done=0;
+  wk.forEach((_,i)=>{if(checked[w+'-'+i])done++;});
+  if(done===0)return 'none';
+  if(done===wk.length)return 'full';
+  return 'partial';
+}
+
+function buildWeekSelector(){
+  const el=document.getElementById('week-selector');
+  el.innerHTML='';
+  for(let w=1;w<=20;w++){
+    const comp=getWeekCompletion(w);
+    const btn=document.createElement('button');
+    btn.className='week-btn'+(w===currentWeek?' active':'')+(comp==='full'?' completed':comp==='partial'?' partial':'');
+    btn.textContent='Wk '+w;
+    btn.onclick=()=>{currentWeek=w;buildWeekSelector();renderWeek()};
+    el.appendChild(btn);
+  }
+}
+
+function renderWeek(){
+  const phase=currentWeek<=5?0:currentWeek<=10?1:currentWeek<=15?2:currentWeek<=19?3:4;
+  const ph=PHASES[phase];
+  document.getElementById('phase-badge').textContent=ph.label;
+  document.getElementById('phase-title').textContent=ph.title;
+  document.getElementById('phase-desc').textContent=ph.desc;
+
+  const workouts=makeWorkout(currentWeek);
+  const el=document.getElementById('week-content');
+  el.innerHTML='';
+
+  workouts.forEach((day,i)=>{
+    const key=currentWeek+'-'+i;
+    const isDone=!!checked[key];
+    const div=document.createElement('div');
+    div.className='workout-day';
+
+    if(day.rest){
+      div.innerHTML=`<div class="workout-day-header">
+        <div style="display:flex;align-items:center;gap:0.75rem">
+          <span class="day-label">${day.name}</span>
+          <span class="day-type type-rest">Rest</span>
+        </div>
+        <button class="day-check${isDone?' done':''}" data-key="${key}" aria-label="Mark done">
+          <svg viewBox="0 0 12 10" fill="none" stroke="white" stroke-width="2"><path d="M1 5l3 4L11 1"/></svg>
+        </button>
+      </div>
+      <div class="rest-day">Active recovery: light walk, stretching, or full rest. Your body grows during recovery — honour it.</div>`;
+    } else {
+      const exHtml=day.exercises.map(ex=>`
+        <li class="exercise-item">
+          <div style="flex:1">
+            <div class="ex-name">${ex.n}${ex.d?`<span class="ex-detail" style="margin-left:0.5rem">${ex.d}</span>`:''}  </div>
+            ${ex.t?`<div class="ex-tip">${ex.t}</div>`:''}
+          </div>
+        </li>`).join('');
+
+      div.innerHTML=`<div class="workout-day-header">
+        <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap">
+          <span class="day-label">${day.name}</span>
+          <span class="day-type type-${day.type}">${day.type}</span>
+        </div>
+        <button class="day-check${isDone?' done':''}" data-key="${key}" aria-label="Mark done">
+          <svg viewBox="0 0 12 10" fill="none" stroke="white" stroke-width="2"><path d="M1 5l3 4L11 1"/></svg>
+        </button>
+      </div>
+      <div class="workout-body">
+        <ul class="exercise-list">${exHtml}</ul>
+        ${day.note?`<div class="coach-note"><div class="coach-note-label">Coach note</div><p>${day.note}</p></div>`:''}
+      </div>`;
+    }
+    el.appendChild(div);
+  });
+
+  el.querySelectorAll('.day-check').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const k=btn.dataset.key;
+      checked[k]=!checked[k];
+      saveChecked();
+      btn.classList.toggle('done',checked[k]);
+      btn.querySelector('svg').style.display=checked[k]?'block':'none';
+      buildWeekSelector();
+      updateProgress();
+    });
+  });
+}
+
+function showPanel(name,tab){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  tab.classList.add('active');
+}
+
+buildWeekSelector();
+renderWeek();
+updateProgress();
+</script>
+</body>
+</html>
